@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>{{ shop_detail.name }}</h1>
+                </div>
+            </div>
+            <div class="col-lg-7">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Hero Section -->
+
+<div class="untree_co-section">
+    <div class="container">
+        <div class="row">
+            <!-- Hình ảnh sản phẩm -->
+            <div class="col-lg-6 mb-5">
+                <img src="/{{ shop_detail.image }}" class="img-fluid rounded shadow" alt="{{ shop_detail.name }}">
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="col-lg-6">
+                <h2 class="mb-3">{{ shop_detail.name }}</h2>
+                <p class="lead text-muted">Giá: <strong>${{ shop_detail.price }}</strong></p>
+
+                <p class="mb-4">
+                    Đây là mô tả ngắn gọn về sản phẩm (bạn có thể thêm trường description vào model Shop nếu muốn).
+                </p>
+
+                <a href="{% url 'cart' %}" class="btn btn-primary btn-lg me-2">🛒 Thêm vào giỏ hàng</a>
+                <a href="{% url 'shop' %}" class="btn btn-outline-secondary btn-lg">⬅ Quay lại Shop</a>
+            </div>
+        </div>
+
+        <hr class="my-5">
+
+        <!-- Sản phẩm khác -->
+        <div class="row">
+            <h3 class="mb-4">Sản phẩm khác</h3>
+            {% for i in shop %}
+                {% if i.id != shop_detail.id %}
+                <div class="col-12 col-md-4 col-lg-3 mb-4">
+                    <a class="product-item" href="{% url 'shop_detail' id=i.id %}">
+                        <img src="/{{ i.image }}" class="img-fluid product-thumbnail">
+                        <h5 class="mt-2">{{ i.name }}</h5>
+                        <strong>${{ i.price }}</strong>
+                    </a>
+                </div>
+                {% endif %}
+            {% empty %}
+                <p>Không có sản phẩm khác</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
